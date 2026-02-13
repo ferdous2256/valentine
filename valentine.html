@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day, Sania 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --purple-deep:    #1a0028;
+    --purple-rich:    #3d005c;
+    --purple-vivid:   #7b00c8;
+    --purple-soft:    #c47dff;
+    --purple-pale:    #e8ccff;
+    --pink-hot:       #ff0080;
+    --pink-rose:      #ff4da6;
+    --pink-soft:      #ffb3d9;
+    --pink-blush:     #ffe0f0;
+    --black:          #0a000f;
+    --gold:           #f0c060;
+    --white-soft:     rgba(255,255,255,0.9);
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: var(--black);
+    font-family: 'Cormorant Garamond', serif;
+    cursor: none;
+    min-height: 100vh;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    position: fixed;
+    width: 14px; height: 14px;
+    background: var(--pink-hot);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform .1s, width .2s, height .2s, background .2s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 38px; height: 38px;
+    border: 1.5px solid var(--purple-soft);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform .08s ease-out, width .3s, height .3s;
+  }
+
+  /* ── STAR CANVAS ── */
+  #starCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── FLOATING PETALS ── */
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    font-size: 1.2rem;
+    animation: petalFall linear infinite;
+  }
+
+  @keyframes petalFall {
+    0%   { opacity: 0; transform: translateY(-60px) rotate(0deg) scale(0.7); }
+    10%  { opacity: .9; }
+    90%  { opacity: .7; }
+    100% { opacity: 0; transform: translateY(110vh) rotate(720deg) scale(1.1); }
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .scene {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+    overflow: hidden;
+  }
+
+  /* ── AMBIENT GLOWS ── */
+  .glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(100px);
+    opacity: .35;
+    z-index: 0;
+    animation: orbFloat 8s ease-in-out infinite alternate;
+  }
+  .glow-orb.g1 { width: 520px; height: 520px; background: var(--purple-rich); top: -120px; left: -140px; animation-delay: 0s; }
+  .glow-orb.g2 { width: 400px; height: 400px; background: var(--pink-hot);    bottom: -100px; right: -100px; animation-delay: -3s; }
+  .glow-orb.g3 { width: 300px; height: 300px; background: var(--purple-vivid); top: 40%; left: 50%; transform: translate(-50%,-50%); animation-delay: -5s; }
+
+  @keyframes orbFloat {
+    from { transform: translateY(0) scale(1); }
+    to   { transform: translateY(-40px) scale(1.08); }
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeSlideDown .9s .3s forwards;
+  }
+  .header .date-badge {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: .9rem;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: var(--purple-soft);
+    border: 1px solid var(--purple-soft);
+    padding: 6px 24px;
+    border-radius: 40px;
+    margin-bottom: 18px;
+  }
+
+  /* ── BIG HEART CONTAINER ── */
+  .heart-stage {
+    position: relative;
+    width: 340px; height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px auto 20px;
+    opacity: 0;
+    animation: fadeScaleIn 1.1s .6s cubic-bezier(.34,1.56,.64,1) forwards;
+  }
+
+  /* Pulse rings */
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid;
+    animation: ringPulse 2.8s ease-out infinite;
+  }
+  .ring:nth-child(1){ width:200px;height:200px;border-color:rgba(196,125,255,.6); animation-delay:0s; }
+  .ring:nth-child(2){ width:270px;height:270px;border-color:rgba(255,0,128,.35);  animation-delay:.6s; }
+  .ring:nth-child(3){ width:340px;height:340px;border-color:rgba(196,125,255,.18); animation-delay:1.2s;}
+
+  @keyframes ringPulse {
+    0%   { transform:scale(.85); opacity:.9; }
+    100% { transform:scale(1.15); opacity:0; }
+  }
+
+  /* The big SVG heart */
+  .big-heart {
+    position: relative;
+    z-index: 2;
+    width: 200px; height: 200px;
+    animation: heartbeat 1.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 28px var(--pink-hot)) drop-shadow(0 0 60px var(--purple-vivid));
+  }
+
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14%     { transform: scale(1.13); }
+    28%     { transform: scale(1); }
+    42%     { transform: scale(1.08); }
+    70%     { transform: scale(1); }
+  }
+
+  /* ── MAIN MESSAGE ── */
+  .message-wrap {
+    text-align: center;
+    max-width: 700px;
+    opacity: 0;
+    animation: fadeSlideUp 1s .9s forwards;
+  }
+
+  .i-love-you {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3.4rem, 8vw, 6.2rem);
+    line-height: 1.05;
+    background: linear-gradient(135deg, var(--pink-soft) 0%, var(--pink-hot) 40%, var(--purple-soft) 80%, var(--purple-pale) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 18px rgba(255,0,128,.5));
+    margin-bottom: 10px;
+  }
+
+  .jaan-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(4rem, 10vw, 8rem);
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--pink-hot) 50%, var(--purple-soft) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(240,192,96,.6));
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 16px auto;
+  }
+  .divider-line {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--purple-soft), transparent);
+  }
+  .divider span { color: var(--pink-hot); font-size: 1.1rem; }
+
+  .valentine-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: .08em;
+    color: var(--purple-pale);
+    line-height: 1.6;
+    margin-bottom: 30px;
+  }
+  .valentine-heading strong {
+    color: var(--pink-soft);
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  /* ── ROMANTIC QUOTE CARD ── */
+  .quote-card {
+    background: linear-gradient(135deg, rgba(61,0,92,.55) 0%, rgba(10,0,15,.7) 100%);
+    border: 1px solid rgba(196,125,255,.3);
+    border-radius: 18px;
+    padding: 30px 40px;
+    margin: 28px auto 0;
+    max-width: 560px;
+    backdrop-filter: blur(12px);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeSlideUp 1s 1.4s forwards;
+  }
+  .quote-card::before {
+    content: '\201C';
+    position: absolute;
+    top: -10px; left: 16px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 8rem;
+    color: rgba(255,0,128,.15);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.18rem;
+    font-style: italic;
+    color: var(--purple-pale);
+    line-height: 1.85;
+    position: relative;
+    z-index: 1;
+  }
+  .quote-author {
+    margin-top: 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: .85rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--pink-rose);
+    text-align: right;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── MINI HEARTS ROW ── */
+  .hearts-row {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeSlideUp 1s 1.8s forwards;
+  }
+  .mini-heart {
+    font-size: 1.6rem;
+    animation: miniFloat 3s ease-in-out infinite;
+    cursor: pointer;
+    transition: transform .2s;
+  }
+  .mini-heart:hover { transform: scale(1.5) rotate(-10deg); }
+  .mini-heart:nth-child(1){ animation-delay:0s; }
+  .mini-heart:nth-child(2){ animation-delay:.4s; }
+  .mini-heart:nth-child(3){ animation-delay:.8s; }
+  .mini-heart:nth-child(4){ animation-delay:1.2s; }
+  .mini-heart:nth-child(5){ animation-delay:1.6s; }
+
+  @keyframes miniFloat {
+    0%,100%{ transform: translateY(0); }
+    50%    { transform: translateY(-10px); }
+  }
+
+  /* ── CLICK BURST ── */
+  .burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    font-size: 1.4rem;
+    animation: burstAnim .8s forwards;
+  }
+  @keyframes burstAnim {
+    0%   { transform: translate(-50%,-50%) scale(0); opacity:1; }
+    60%  { transform: translate(-50%,-120%) scale(1.4); opacity:.9; }
+    100% { transform: translate(-50%,-200%) scale(.6); opacity:0; }
+  }
+
+  /* ── SHARED ANIMS ── */
+  @keyframes fadeSlideDown {
+    from { opacity:0; transform:translateY(-28px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  @keyframes fadeSlideUp {
+    from { opacity:0; transform:translateY(28px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  @keyframes fadeScaleIn {
+    from { opacity:0; transform:scale(.6); }
+    to   { opacity:1; transform:scale(1); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:480px){
+    .heart-stage{ width:260px; height:260px; }
+    .big-heart  { width:150px; height:150px; }
+    .ring:nth-child(1){ width:160px; height:160px; }
+    .ring:nth-child(2){ width:210px; height:210px; }
+    .ring:nth-child(3){ width:260px; height:260px; }
+    .quote-card { padding: 22px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Stars -->
+<canvas id="starCanvas"></canvas>
+
+<!-- Ambient glows -->
+<div class="glow-orb g1"></div>
+<div class="glow-orb g2"></div>
+<div class="glow-orb g3"></div>
+
+<!-- Main scene -->
+<div class="scene">
+
+  <!-- Header badge -->
+  <div class="header">
+    <div class="date-badge">February 14, 2026</div>
+  </div>
+
+  <!-- Big heart stage -->
+  <div class="heart-stage">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+
+    <svg class="big-heart" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="hg" cx="50%" cy="40%">
+          <stop offset="0%"   stop-color="#ff80c0"/>
+          <stop offset="40%"  stop-color="#ff0080"/>
+          <stop offset="75%"  stop-color="#9900cc"/>
+          <stop offset="100%" stop-color="#4b0082"/>
+        </radialGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="2.5" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <path fill="url(#hg)" filter="url(#glow)"
+        d="M50 85 C50 85 5 55 5 28 C5 13 16 4 28 4 C37 4 45 9 50 17 C55 9 63 4 72 4 C84 4 95 13 95 28 C95 55 50 85 50 85Z"/>
+    </svg>
+  </div>
+
+  <!-- Main message -->
+  <div class="message-wrap">
+    <div class="i-love-you">I love you my Jaan</div>
+    <span class="jaan-name">Sania</span>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span>♡</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <p class="valentine-heading">
+      Happy Valentine's Day to<br>
+      <strong>the love of my life</strong>
+    </p>
+  </div>
+
+  <!-- Quote card -->
+  <div class="quote-card">
+    <p class="quote-text">
+      You are every reason, every hope, and every dream I've ever had. In a world full of ordinary moments, you make every breath extraordinary. My heart chose you — and it always will.
+    </p>
+    <div class="quote-author">— With all my love, forever</div>
+  </div>
+
+  <!-- Mini floating hearts -->
+  <div class="hearts-row">
+    <span class="mini-heart">💜</span>
+    <span class="mini-heart">🩷</span>
+    <span class="mini-heart">🖤</span>
+    <span class="mini-heart">🩷</span>
+    <span class="mini-heart">💜</span>
+  </div>
+
+</div>
+
+<script>
+/* ── CURSOR ── */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+(function animRing(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); })();
+
+/* ── STARS ── */
+const canvas = document.getElementById('starCanvas');
+const ctx    = canvas.getContext('2d');
+let W, H, stars=[];
+function resize(){ W=canvas.width=innerWidth; H=canvas.height=innerHeight; initStars(); }
+function initStars(){
+  stars=[];
+  const n = Math.floor(W*H/3000);
+  for(let i=0;i<n;i++){
+    const hue = Math.random()<.5 ? `${200+Math.random()*60}` : `${320+Math.random()*40}`;
+    stars.push({
+      x: Math.random()*W, y: Math.random()*H,
+      r: Math.random()*1.8+.3,
+      a: Math.random(), da: (Math.random()*.012+.003)*(Math.random()<.5?1:-1),
+      hue
+    });
+  }
+}
+function drawStars(){
+  ctx.clearRect(0,0,W,H);
+  for(const s of stars){
+    s.a += s.da;
+    if(s.a>1||s.a<0) s.da*=-1;
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`hsla(${s.hue},80%,80%,${s.a})`;
+    ctx.fill();
+  }
+  requestAnimationFrame(drawStars);
+}
+window.addEventListener('resize', resize);
+resize(); drawStars();
+
+/* ── PETALS ── */
+const petalEmojis = ['🌸','🌺','✨','💫','🌷','⭐'];
+for(let i=0;i<28;i++){
+  const p=document.createElement('span');
+  p.className='petal';
+  p.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+  p.style.cssText=`
+    left:${Math.random()*100}vw;
+    font-size:${.8+Math.random()*1.4}rem;
+    animation-duration:${6+Math.random()*10}s;
+    animation-delay:${Math.random()*12}s;
+  `;
+  document.body.appendChild(p);
+}
+
+/* ── CLICK BURST HEARTS ── */
+const burstSet = ['💜','🩷','❤️','💗','✨','🌸','💖'];
+document.addEventListener('click', e=>{
+  for(let i=0;i<5;i++){
+    const el=document.createElement('div');
+    el.className='burst';
+    el.textContent=burstSet[Math.floor(Math.random()*burstSet.length)];
+    el.style.cssText=`
+      left:${e.clientX + (Math.random()*40-20)}px;
+      top:${e.clientY}px;
+      animation-delay:${i*0.08}s;
+      font-size:${1.2+Math.random()*.8}rem;
+    `;
+    document.body.appendChild(el);
+    el.addEventListener('animationend',()=>el.remove());
+  }
+});
+</script>
+</body>
+</html>
